@@ -1,0 +1,20 @@
+.mf-catalog .mf3-previa-note {
+  margin:0;
+  padding:10px 16px;
+  color:#40372c;
+  background:#f5eee3;
+  border-bottom:1px solid #e4d6c5;
+  text-align:center;
+  font:600 12px/1.45 'Open Sans',sans-serif;
+}
+.mf-catalog .mf3-previa-landing {
+  min-height:52vh;
+  padding-block:clamp(38px,6vw,80px);
+}
+.mf-catalog .mf3-previa-destinos {
+  max-width:1010px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+@media (max-width:575px) {
+  .mf-catalog .mf3-previa-destinos {grid-template-columns:1fr;}
+}
