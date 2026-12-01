@@ -1,0 +1,258 @@
+/* HEADER */
+header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    height: 80px;
+}
+header.header .logo {
+    left: 0 !important;
+    margin-left: 0px !important;
+}
+
+@media screen and (max-width: 767px) {
+    header .container {
+        width: 90%;
+    }
+    header.header .logo {
+        padding: 8px 0 8px 0px;
+        margin-left: 88px !important;
+    }
+    header.header nav .bt-menu i {
+        margin-right: 0 !important;
+    }
+}
+/* FOOTER */
+#bottom-bar {
+    background-color: #000;
+    margin: 0;
+    max-width: 100%;
+}
+
+.bottom-bar__wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================
+   FASE 1.6 — Landing de reformas (mf3.es/reformas/)
+   ========================================================== */
+
+/* --- Hero CTA --- */
+.reformas-hero .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+.reformas-hero .hero-cta .bt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1;
+    transition: background 0.2s, color 0.2s;
+}
+.reformas-hero .bt-wa {
+    background: #25D366;
+    color: #fff;
+    border: 1px solid #25D366;
+}
+.reformas-hero .bt-wa:hover { background: #128C7E; border-color: #128C7E; }
+.reformas-hero .bt-secondary {
+    background: transparent;
+    color: #f5f0e8;
+    border: 1px solid #f5f0e8;
+}
+.reformas-hero .bt-secondary:hover { background: #f5f0e8; color: #1c1816; }
+
+/* --- Reseñas (prueba social) --- */
+.rating-summary {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 15px;
+    color: #1c1816;
+}
+.rating-summary .stars {
+    color: #f5b400;
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.rating-summary strong { margin: 0 10px 0 0; font-size: 18px; }
+.rating-summary a { color: #a68c27; text-decoration: underline; }
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+.reviews-grid .review {
+    background: #fafaf7;
+    border-left: 3px solid #a68c27;
+    padding: 18px 20px;
+    margin: 0;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #444;
+}
+.reviews-grid .review p { margin: 0; }
+.reviews-grid .review cite {
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #888;
+    font-style: normal;
+}
+
+/* --- Metodología 5 pasos --- */
+.metodo-pasos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 24px;
+}
+.metodo-pasos li {
+    padding: 28px 18px 22px;
+    background: #fafaf7;
+    border-top: 3px solid #a68c27;
+    text-align: center;
+}
+.metodo-pasos .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #1c1816;
+    color: #a68c27;
+    border-radius: 50%;
+    font-family: 'Roboto Slab', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+.metodo-pasos h4 {
+    font-family: 'Roboto Slab', serif;
+    font-size: 15px;
+    margin: 0 0 8px;
+    color: #1c1816;
+    font-weight: 400;
+}
+.metodo-pasos p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #555;
+    margin: 0;
+}
+
+/* --- FAQ desplegable --- */
+.reformas-faq details {
+    border-bottom: 1px solid #e8e4dc;
+    padding: 14px 0;
+}
+.reformas-faq summary {
+    font-family: 'Roboto Slab', serif;
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+    color: #1c1816;
+    list-style: none;
+    position: relative;
+    padding-right: 30px;
+    line-height: 1.4;
+}
+.reformas-faq summary::-webkit-details-marker { display: none; }
+.reformas-faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 4px;
+    top: -2px;
+    font-size: 22px;
+    color: #a68c27;
+    transition: transform 0.2s;
+    line-height: 1;
+}
+.reformas-faq details[open] summary::after { content: "−"; }
+.reformas-faq p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+    margin: 10px 0 4px;
+}
+
+/* --- Ventajas (reformas) — leves ajustes para que destaquen --- */
+.reformas-ventajas li { margin-bottom: 12px; line-height: 1.6; }
+.reformas-ventajas li strong { color: #1c1816; }
+
+/* --- Móvil --- */
+@media (max-width: 767px) {
+    .reformas-hero .hero-cta { flex-direction: column; align-items: center; }
+    .reformas-hero .hero-cta .bt { width: 100%; max-width: 280px; justify-content: center; }
+    .metodo-pasos { gap: 14px; }
+    .metodo-pasos li { padding: 22px 14px 18px; }
+}
+
+/* --- Botón flotante móvil WhatsApp — solo icono, sin contenedor --- */
+.fijo-movil {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    bottom: 16px;
+    right: 16px;
+}
+.fijo-movil .btn {
+    width: auto !important;
+    padding: 0 !important;
+    color: #fff;
+    line-height: 1;
+    display: block;
+}
+.fijo-movil .btn i {
+    font-size: 52px;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.85)) drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+}
+
+/* --- Botón menú móvil — cuadrícula 2×2 dorada --- */
+header.header nav .bt-menu {
+    padding: 12px;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    line-height: 0;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+header.header nav .bt-menu:hover,
+header.header nav .bt-menu:focus {
+    background: rgba(166, 140, 39, 0.1);
+    outline: none;
+}
+.bt-menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+    width: 26px;
+    height: 26px;
+}
+.bt-menu-grid span {
+    display: block;
+    background: #fff;
+    border-radius: 1px;
+    transition: transform 0.2s ease;
+}
+.bt-menu[aria-expanded="true"] .bt-menu-grid span:nth-child(1) { transform: translate(2px, 2px); }
+.bt-menu[aria-expanded="true"] .bt-menu-grid span:nth-child(2) { transform: translate(-2px, 2px); }
+.bt-menu[aria-expanded="true"] .bt-menu-grid span:nth-child(3) { transform: translate(2px, -2px); }
+.bt-menu[aria-expanded="true"] .bt-menu-grid span:nth-child(4) { transform: translate(-2px, -2px); }
