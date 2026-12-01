@@ -256,3 +256,16 @@ header.header nav .bt-menu:focus {
 .bt-menu[aria-expanded="true"] .bt-menu-grid span:nth-child(2) { transform: translate(-2px, 2px); }
 .bt-menu[aria-expanded="true"] .bt-menu-grid span:nth-child(3) { transform: translate(2px, -2px); }
 .bt-menu[aria-expanded="true"] .bt-menu-grid span:nth-child(4) { transform: translate(-2px, -2px); }
+
+@media (max-width: 767px) {
+    .mf3-previa-nativa main .home-top {margin-top:0;}
+    main .slick-prev {left:0;}
+    main .slick-next {right:0;}
+    main .slick-arrow {min-width:32px; min-height:44px;}
+    main .slick-arrow:focus-visible {outline:2px solid #675018; outline-offset:2px;}
+    .legal-info table {width:100%; table-layout:fixed; overflow-wrap:anywhere;}
+    .legal-info a {overflow-wrap:anywhere;}
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+    footer.footer .legal {box-sizing:border-box; left:0; max-width:100%;}
+}

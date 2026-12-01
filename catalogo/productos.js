@@ -92,9 +92,9 @@
         if (product.image) {
             const picture = document.createElement('picture');
             const image = new Image();
-            image.src = product.image;
             image.loading = 'lazy';
             image.decoding = 'async';
+            image.src = product.image;
             image.alt = '';
             picture.append(image);
             link.append(picture);
@@ -110,12 +110,13 @@
     function render() {
         const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
         const active = selectedFilters();
+        const constraints = Array.from(active);
         const matches = index.filter(product => {
             if (groupProducts && !groupProducts.has(product.id)) return false;
             if (!words.every(word => product.searchText.includes(word))) return false;
             if (product.visibility === 'search-only' && words.length === 0) return false;
             if (product.visibility === 'catalog-only' && words.length > 0) return false;
-            return Array.from(active).every(([name, values]) => values.some(value => (product.facets[name] || []).includes(value)));
+            return constraints.every(([name, values]) => values.some(value => (product.facets[name] || []).includes(value)));
         });
         const pages = Math.max(1, Math.ceil(matches.length / pageSize));
         pageNumber = Math.min(pageNumber, pages);

@@ -3,6 +3,8 @@
  * Carga GTM solo si el usuario acepta cookies.
  */
 (function () {
+    window.mf3ConsentActive = true;
+    var cookiePolicy = new URL('../politica-de-cookies/index.html', document.currentScript.src).href;
     var STORAGE_KEY = 'mf3_consent_v1';
     var GTM_ID = 'GTM-T9R45HB';
 
@@ -21,6 +23,7 @@
     });
 
     function loadGTM() {
+        if (location.protocol !== 'https:' || !/^(?:www\.)?mf3\.es$/i.test(location.hostname)) return;
         if (window.__mf3_gtm_loaded) return;
         window.__mf3_gtm_loaded = true;
         (function (w, d, s, l, i) {
@@ -101,6 +104,7 @@
             '<button type="button" class="mf3-accept">Aceptar</button>' +
             '</div>' +
             '</div>';
+        wrap.querySelector('a').href = cookiePolicy;
         document.body.appendChild(wrap);
 
         wrap.querySelector('.mf3-accept').addEventListener('click', function () {
