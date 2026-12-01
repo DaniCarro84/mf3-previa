@@ -76,3 +76,8 @@
 .catalog-mf3-preview header.header nav a.selected { color:#685432; }
 .catalog-mf3-preview header.header nav a:focus-visible,
 .catalog-mf3-preview header.header nav .bt-menu:focus-visible { outline:2px solid #a68c27; outline-offset:3px; }
+
+@media (min-width:768px) and (max-width:1199px) {
+  .catalog-mf3-preview header.header nav > ul { padding-inline-end:32px; }
+  .catalog-mf3-preview header.header nav > ul > li > a { margin-inline:5px; letter-spacing:1.4px; }
+}
