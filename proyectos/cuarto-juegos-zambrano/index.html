@@ -111,7 +111,24 @@
 </section>
 <section class="project-info">
 <div class="info">
-<div class="content"><p>La renovación del cuarto de juegos aprovecha la luz y combina colores neutros con textiles suaves. El mobiliario integrado ayuda a guardar los juguetes y deja sitio para jugar. Un panelado con una cenefa de esferas protege las paredes. El dosel y el puf crean un rincón recogido para leer.</p></div>
+<div class="content"><p>
+	Un espacio de juegos renovado, luminoso, cálido y acogedor. La combinación de tonos neutros y textiles suaves crea un ambiente apetecible, mientras que el mobiliario integrado optimiza el orden y la funcionalidad. El sencillo panelado con una divertida cenefa de esferas, recorre las paredes para protegerlas. El dosel y puff crean un recogido rincón de lectura listo para soñar con historias interminables. Un rincón pensado para disfrutar, explorar y crecer en un entorno sereno y armonioso.</p></div>
+</div>
+<div id="gallery" class="gallery">
+<div class="content gallery-item grid-effect">
+<a href="../../files/img/proyectos/000000013M.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013M.jpg" height="1275" width="716" alt="reforma-integral-interiorismo-decoracion-habitacion-infantil-mobiliario-a-medida-armarios-color-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013K.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013K.jpg" height="1224" width="685" alt="reforma-integral-interiorismo-decoracion-habitacion-infantil-mobiliario-diseno-a-medida-armarios-color-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013L.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013L.jpg" height="716" width="1210" alt="reforma-integral-interiorismo-decoracion-habitacion-infantil-mobiliario-diseno-a-medida-acogedor-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013U.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013U.jpg" height="1343" width="754" alt="proyecto-interiorismo-decoracion-diseno-habitacion-infantil-a-medida-mobiliario-iluminacion-papel-pintado-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013P.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013P.jpg" height="1600" width="897" alt="proyecto-interiorismo-decoracion-mobiliario-iluminacion-color-diseno-a-medida-habitacion-infantil-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013W.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013W.jpg" height="862" width="862" alt="proyecto-diseño-interiorismo-decoracion-habitacion-infantil-mobiliario-armarios-color-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013N.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013N.jpg" height="1275" width="716" alt="reforma-integral-interiorismo-decoracion-diseno-habitacion-infantil-a-medida-mobiliario-iluminacion-papel-pintado-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013Q.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013Q.jpg" height="1224" width="685" alt="proyecto-interiorismo-decoracion-habitacion-infantil-mobiliario-iluminacion-color-acogedor-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013O.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013O.jpg" height="1600" width="1200" alt="reforma-integral-interiorismo-decoracion-habitacion-infantil-a-medida-mobiliario-armarios-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013V.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013V.jpg" height="1092" width="613" alt="proyecto-interiorismo-decoracion-acogedor-habitacion-infantil-mobiliario-accesorios-color-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013S.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013S.jpg" height="1211" width="680" alt="proyecto-interiorismo-decoracion-diseno-habitacion-infantil-armarios-a-medida-mobiliario-accesorios-color-vivienda-valladolid" loading="lazy" decoding="async"></a>
+<a href="../../files/img/proyectos/000000013R.jpg" target="_blank" data-fancybox="gallery"><img src="../../files/img/proyectos/000000013R.jpg" height="700" width="524" alt="proyecto-interiorismo-decoracion-habitacion-infantil-mobiliario-accesorios-color-vivienda-acogedor-valladolid" loading="lazy" decoding="async"></a>
+</div>
 </div>
 
 <div class="info">
@@ -119,6 +136,40 @@
 </div>
 </section>
 
+<script>
+			document.addEventListener('DOMContentLoaded', function() {
+				if (!window.jQuery) {
+					return;
+				}
+				jQuery(window).on('load', function(){ 
+	// images have loaded
+		var $gallery = jQuery("#gallery");
+		var $img = $gallery.length ? $gallery.find("a") : null;
+
+		if ($img.length) {
+			/// Fancybox
+			if (screen.width > 767 && typeof jQuery.fn.fancybox === 'function') {
+				$img.fancybox({ padding: 0 });
+			}
+
+			/// Masonry
+			if (typeof jQuery.fn.masonry === 'function') {
+				var startMasonry = function() {
+					$gallery.children(".content").masonry({ itemSelector: 'a' });
+				}
+				
+				startMasonry();
+			}
+		}
+
+	/*new AnimOnScroll( document.getElementById( 'grid' ), {
+		minDuration : 0.4,
+		maxDuration : 0.7,
+		viewportFactor : 0.2
+	} );*/
+		});
+	});
+	</script>
 </main>
 <div class="fijo">
 <a class="btn" href="../../contacto/index.html" style="max-width: 198px;">
