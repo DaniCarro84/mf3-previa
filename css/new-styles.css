@@ -269,3 +269,20 @@ header.header nav .bt-menu:focus {
 @media (min-width: 768px) and (max-width: 1199px) {
     footer.footer .legal {box-sizing:border-box; left:0; max-width:100%;}
 }
+
+/* Control del carrusel de portada. La superposición no modifica su altura. */
+.home-top .mf3-slide-control {
+    position:absolute;
+    z-index:4;
+    inset-inline-end:12px;
+    inset-block-end:12px;
+    min-height:44px;
+    padding:6px 12px;
+    border:1px solid #fff;
+    border-radius:3px;
+    background:#222;
+    color:#fff;
+    font:600 13px/1.35 'Open Sans', sans-serif;
+    cursor:pointer;
+}
+.home-top .mf3-slide-control:focus-visible {outline:3px solid #e8c473;outline-offset:3px;}

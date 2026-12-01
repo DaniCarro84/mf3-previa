@@ -16,6 +16,22 @@
     let pageNumber = 1;
     let groupKey = '';
     let groupProducts;
+    const lazyImages = new Set();
+    const loadImage = image => {
+        if (!image || image.dataset.loaded === 'true') return;
+        const source = image.dataset.src;
+        if (!source) return;
+        image.src = source;
+        image.dataset.loaded = 'true';
+        lazyImages.delete(image);
+    };
+    const imageObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            loadImage(entry.target);
+            imageObserver.unobserve(entry.target);
+        }
+    }, {rootMargin: '240px 0px'}) : null;
 
     const normalize = value => String(value).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('es');
     const index = products.map(product => ({...product, searchText: normalize(product.search)}));
@@ -92,12 +108,14 @@
         if (product.image) {
             const picture = document.createElement('picture');
             const image = new Image();
+            image.dataset.src = product.image;
             image.loading = 'lazy';
             image.decoding = 'async';
-            image.src = product.image;
             image.alt = '';
             picture.append(image);
             link.append(picture);
+            lazyImages.add(image);
+            if (imageObserver) imageObserver.observe(image);
         }
         const title = document.createElement('h2');
         title.className = 'card-title';
@@ -121,9 +139,12 @@
         const pages = Math.max(1, Math.ceil(matches.length / pageSize));
         pageNumber = Math.min(pageNumber, pages);
         const first = (pageNumber - 1) * pageSize;
+        for (const image of lazyImages) if (imageObserver) imageObserver.unobserve(image);
+        lazyImages.clear();
         const fragment = document.createDocumentFragment();
         for (const product of matches.slice(first, first + pageSize)) fragment.append(card(product));
         results.replaceChildren(fragment);
+        if (!imageObserver) for (const image of lazyImages) loadImage(image);
         feedback.textContent = matches.length === 1 ? '1 producto' : `${matches.length.toLocaleString('es')} productos`;
         if (!matches.length) feedback.textContent = 'No hay productos con esa búsqueda y esos filtros.';
         pagination.hidden = pages < 2;
