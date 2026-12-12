@@ -4,3 +4,6 @@
 .mf3-reforma-link{text-align:center;margin:24px auto 40px}
 @media(max-width:767px){.mf3-previa-nativa header.header nav.menu-out>ul{height:280px;max-height:calc(100dvh - 80px);overflow-y:auto}}
 @media(min-width:768px) and (max-width:1199px){.mf3-previa-nativa header.header nav>ul{padding-inline-end:32px}.mf3-previa-nativa header.header nav>ul>li>a{margin-inline:5px;letter-spacing:1.4px}}
+
+.mf3-brands-control{display:block;margin:12px auto;width:44px;height:44px;background:white;color:#282828;border:1px solid currentColor;border-radius:50%;font:600 16px/1 system-ui;cursor:pointer}
+.mf3-brands-control:focus-visible{outline:3px solid #735b41;outline-offset:3px}

@@ -92,7 +92,7 @@
 <div class="chicha">
 <a href="proyectos/vivienda-molina/index.html">
 <div class="content-overlay"></div>
-<img class="content-image" decoding="async" loading="lazy" src="img/responsive/0000000004-360.webp"/>
+<img alt="" class="content-image" decoding="async" loading="lazy" src="img/responsive/0000000004-360.webp"/>
 <div class="content-details fadeIn-bottom">
 <h3 class="content-title">VIVIENDA MOLINA</h3>
 </div>
@@ -103,7 +103,7 @@
 <div class="chicha">
 <a href="proyectos/vivienda-malasana/index.html">
 <div class="content-overlay"></div>
-<img class="content-image" decoding="async" loading="lazy" src="img/responsive/0000000005-360.webp"/>
+<img alt="" class="content-image" decoding="async" loading="lazy" src="img/responsive/0000000005-360.webp"/>
 <div class="content-details fadeIn-bottom">
 <h3 class="content-title">VIVIENDA MALASAÑA</h3>
 </div>
@@ -114,7 +114,7 @@
 <div class="chicha">
 <a href="proyectos/vivienda-pisuerga/index.html">
 <div class="content-overlay"></div>
-<img class="content-image" decoding="async" loading="lazy" src="img/responsive/0000000006-360.webp"/>
+<img alt="" class="content-image" decoding="async" loading="lazy" src="img/responsive/0000000006-360.webp"/>
 <div class="content-details fadeIn-bottom">
 <h3 class="content-title">VIVIENDA PISUERGA</h3>
 </div>
@@ -197,24 +197,33 @@
             window.Home();
         }
         if (typeof jQuery.fn.slick === 'function') {
-            if (jQuery(window).width() > 767) {
-                jQuery('.carousel').slick({
-                    slidesToShow: 3,
-                    autoplay: true,
-                    dots: false,
-                });
-            } else {
-                jQuery('.carousel').slick({
-                    slidesToShow: 2,
-                    autoplay: true,
-                    dots: false,
-                });
+            const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const brands = jQuery('.carousel');
+            const control = document.createElement('button');
+            control.type = 'button';
+            control.className = 'mf3-brands-control';
+            control.setAttribute('aria-controls', 'mf3-brands');
+            brands.attr('id', 'mf3-brands').after(control);
+            let running = !motion.matches;
+            brands.slick({
+                slidesToShow: 3, autoplay: running, dots: false,
+                responsive: [{breakpoint: 768, settings: {slidesToShow: 2}}]
+            });
+            function playback(play) {
+                running = play;
+                brands.slick(play ? 'slickPlay' : 'slickPause');
+                control.setAttribute('aria-label', play ? 'Pausar carrusel de firmas' : 'Reproducir carrusel de firmas');
+                control.textContent = play ? 'Ⅱ' : '▶';
             }
+            playback(running);
+            control.addEventListener('click', () => playback(!running));
+            motion.addEventListener('change', () => playback(false));
+            brands.on('breakpoint', () => playback(running));
         }
     });
 </script>
 <div class="fijo">
-<a class="btn" href="contacto/index.html" style="max-width: 198px;">
+<a aria-label="Contacto" class="btn" href="contacto/index.html" style="max-width: 198px;">
 <span><i class="fas fa-envelope"></i></span>
 </a>
 </div>
