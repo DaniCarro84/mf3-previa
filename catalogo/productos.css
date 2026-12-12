@@ -34,3 +34,12 @@
 @media (max-width: 370px) {
     .products-page .catalog-grid {grid-template-columns:1fr;}
 }
+/* Las fichas mantienen la imagen completa y el nombre legible. */
+.products-page .catalog-card picture{aspect-ratio:1;background:white}
+.products-page .catalog-card picture img{object-fit:contain}
+.products-page .catalog-card .card-title{justify-content:center;text-align:center;padding:12px 6px;min-height:54px;border:0;letter-spacing:1.5px;line-height:1.5;overflow-wrap:anywhere}
+.products-page .product-description p{font:300 14px/24px 'Roboto Slab','Open Sans',sans-serif;letter-spacing:.3px}
+.products-page .product-description,.products-page .product-images,.products-page .product-layout>*{min-width:0}
+.products-page .product-images img{display:block;margin:auto}
+.products-page .catalog-card a:focus-visible{outline:3px solid #735b41;outline-offset:2px}
+@media(min-width:721px) and (max-width:999px){.products-page .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

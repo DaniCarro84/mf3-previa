@@ -7,3 +7,15 @@
 
 .mf3-brands-control{display:block;margin:12px auto;width:44px;height:44px;background:white;color:#282828;border:1px solid currentColor;border-radius:50%;font:600 16px/1 system-ui;cursor:pointer}
 .mf3-brands-control:focus-visible{outline:3px solid #735b41;outline-offset:3px}
+
+/* La marca de revision no debe desplazar las secciones bajo la cabecera fija. */
+main .mf3-previa-note {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0!important;white-space:nowrap}
+.mf3-previa-nativa main,.catalog-mf3-preview .mf-catalog:has(> .catalog-hero){padding-top:0}
+header.header nav a:focus-visible,header.header nav button:focus-visible{outline:2px solid #8a711d;outline-offset:3px}
+@media(max-width:767px){
+ header.header nav.menu:not(.menu-out)>ul{visibility:hidden}
+}
+
+#mf3-consent p{color:#fff;font:inherit;letter-spacing:normal}
+#mf3-consent{max-height:70vh;overflow:auto}
+#mf3-consent :focus-visible{outline:2px solid white;outline-offset:3px}
