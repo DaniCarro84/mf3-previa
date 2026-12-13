@@ -1,11 +1,28 @@
 
 .mf-catalog { --ink:#000; --line:#ddd; --gold:#111; --wash:#fff; color:var(--ink); background:#fff; }
-.mf-catalog .catalog-hero { isolation:isolate; position:relative; display:grid; place-items:center; width:100%; height:clamp(365px, 62vh, 660px); text-align:center; overflow:hidden; background:#383430; color:#fff; }
-.mf-catalog .catalog-hero picture, .mf-catalog .catalog-hero picture img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
-.mf-catalog .catalog-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,#15120f19 0%,#15120f98 52%,#15120f9c 100%); }
-.mf-catalog .catalog-hero-content { max-width:1050px; padding:32px 22px; }
-.mf-catalog .catalog-hero .title { margin:0; color:#fff; text-transform:uppercase; font-size:clamp(30px, 5vw, 66px); line-height:1.15; font-weight:400; letter-spacing:.16em; text-shadow:0 1px 12px #0008; }
-.mf-catalog .catalog-hero p { color:#fff; font-size:clamp(15px,1.5vw,20px); line-height:1.55; margin:18px auto 0; max-width:540px; text-shadow:0 1px 8px #000; }
+.mf-catalog .catalog-hero {
+ isolation:isolate;position:relative;display:grid;place-items:center;
+ width:100%;margin:80px 0 0;min-height:clamp(340px,52vh,620px);
+ text-align:center;overflow:hidden;background:#151515;color:#fff;
+}
+.mf-catalog .catalog-hero picture,.mf-catalog .catalog-hero picture img {
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
+}
+.mf-catalog .catalog-hero::after {
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,rgba(0,0,0,.19),rgba(0,0,0,.54) 48%,rgba(0,0,0,.46) 65%,rgba(0,0,0,.22));
+}
+.mf-catalog .catalog-hero-content {width:100%;max-width:1180px;padding:48px 24px;min-width:0}
+.mf-catalog .catalog-hero .title {
+ margin:0;max-width:100%;color:#fff;text-transform:uppercase;
+ font:600 clamp(24px,3.8vw,56px)/1.2 'Open Sans',sans-serif;
+ letter-spacing:.14em;text-shadow:0 2px 12px #0008;overflow-wrap:anywhere;text-wrap:balance;
+}
+@media(max-width:767px){
+ .mf-catalog .catalog-hero{min-height:clamp(260px,40svh,360px)}
+ .mf-catalog .catalog-hero-content{padding:32px 16px}
+ .mf-catalog .catalog-hero .title{font-size:clamp(19px,5.6vw,32px);letter-spacing:.08em}
+}
 .mf-catalog .catalog-width { width:min(100% - 48px, 1180px); margin-inline:auto; }
 .mf-catalog .catalog-breadcrumb { border-bottom:1px solid var(--line); }
 .mf-catalog .catalog-breadcrumb ol { margin:0 auto; padding:15px 0; list-style:none; display:flex; flex-wrap:wrap; gap:6px 12px; font:400 12px/1.5 'Open Sans',sans-serif; }
@@ -59,7 +76,7 @@
 .mf-catalog .catalog-lightbox .lightbox-actions { display:flex; padding:12px; gap:8px; justify-content:center; }
 .mf-catalog .catalog-lightbox .lightbox-count { align-self:center; min-width:58px; text-align:center; }
 @media (max-width:850px) { .mf-catalog .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; } .mf-catalog .catalog-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:575px) { .mf-catalog .catalog-width { width:calc(100% - 32px); } .mf-catalog .catalog-hero { height:340px; } .mf-catalog .catalog-hero .title { letter-spacing:.08em; } .mf-catalog .catalog-grid { gap:12px; } .mf-catalog .catalog-card .card-title { padding:11px; letter-spacing:.04em; font-size:11px; } .mf-catalog .catalog-gallery { gap:9px; } .mf-catalog .catalog-tour { display:block; } .mf-catalog .catalog-tour picture { height:auto; min-height:0; aspect-ratio:16/10; } }
+@media (max-width:575px) { .mf-catalog .catalog-width { width:calc(100% - 32px); } .mf-catalog .catalog-grid { gap:12px; } .mf-catalog .catalog-card .card-title { padding:11px; letter-spacing:.04em; font-size:11px; } .mf-catalog .catalog-gallery { gap:9px; } .mf-catalog .catalog-tour { display:block; } .mf-catalog .catalog-tour picture { height:auto; min-height:0; aspect-ratio:16/10; } }
 @media (prefers-reduced-motion:reduce) { .mf-catalog *, .mf-catalog *::before, .mf-catalog *::after { animation:none!important; transition:none!important; } }
 
 .mf-catalog .catalog-intro p+p { margin-top:12px; }
@@ -99,11 +116,6 @@
 
 /* Proporciones y tipografia de section-top y furniture-gallery de MF3. */
 .mf-catalog{--ink:#000;--line:#ddd;--wash:#fff}
-.mf-catalog .catalog-hero{max-width:1200px;margin:0 auto;height:300px;background:#000}
-.mf-catalog .catalog-hero::after{background:rgba(0,0,0,.38)}
-.mf-catalog .catalog-hero-content{width:100%;max-width:none;padding:80px 20px 0}
-.mf-catalog .catalog-hero .title{font:600 2.2em/36px 'Open Sans',sans-serif;letter-spacing:3px;text-shadow:none;max-width:100%;overflow-wrap:anywhere}
-.mf-catalog .catalog-hero p{font:400 1.3em/1.2 'Roboto Slab','Open Sans',sans-serif;margin:1em auto 0;letter-spacing:normal;text-shadow:none}
 .mf-catalog .catalog-width{width:min(calc(100% - 40px),1200px)}
 .mf-catalog:not(.products-page) .catalog-section{padding-block:46px}
 .mf-catalog .catalog-section .catalog-heading{font:600 29.333px/36px 'Open Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;overflow-wrap:anywhere}
@@ -128,10 +140,7 @@
  .mf-catalog:not(.products-page) .catalog-card a:has(picture) .card-title{font-size:clamp(13px,2vw,20px);line-height:1.35;letter-spacing:1px;padding:0 8px}
 }
 @media(max-width:767px){
- .mf-catalog .catalog-hero{height:220px;margin-top:80px}
- .mf-catalog .catalog-hero-content{padding:0 16px}
- .mf-catalog .catalog-hero .title,.mf-catalog .catalog-section .catalog-heading{font-size:18px;line-height:20px}
- .mf-catalog .catalog-hero p{font-size:14px;line-height:20px}
+ .mf-catalog .catalog-section .catalog-heading{font-size:18px;line-height:20px}
  .mf-catalog:not(.products-page) .catalog-section{padding-block:30px}
  .mf-catalog:not(.products-page) .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -141,12 +150,7 @@
 }
 @media(prefers-reduced-motion:reduce){.mf-catalog .catalog-card img{transition:none}}
 
-/* Contenido de WordPress. Las franjas siguen los fondos originales de Mobalco y Firmas. */
-.mf-catalog.wp-kitchen .catalog-hero{background:#0a0a0a}
-.mf-catalog.wp-firms .catalog-hero{background:#000}
-.mf-catalog:is(.wp-kitchen,.wp-firms) .catalog-hero :is(picture,img),
-.mf-catalog:is(.wp-kitchen,.wp-firms) .catalog-hero::after{display:none}
-.mf-catalog:is(.wp-kitchen,.wp-firms) .catalog-hero .title{font-weight:700;letter-spacing:.18em}
+/* Contenido de WordPress */
 .mf-catalog .catalog-hero-content,.mf-catalog .catalog-card .card-title,.mf-catalog .catalog-button{box-sizing:border-box}
 .mf-catalog .catalog-section .catalog-actions{justify-content:center}
 .mf-catalog .catalog-section .catalog-actions+.catalog-grid{margin-top:24px}
