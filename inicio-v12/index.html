@@ -626,6 +626,63 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }
+
+/* Reglas de la galería de Proyectos, extraídas de css/e.min.css. */
+#mas-proyectos-cuadros .content {box-sizing:border-box;margin:0 auto;width:1200px}
+#mas-proyectos-cuadros {background:#fff;background-size:200px auto;overflow:hidden}
+#mas-proyectos-cuadros a {background-color:#000;background-position:center center;background-size:cover;border:5px solid #fff;box-sizing:border-box;display:block;float:left;height:0;overflow:hidden;padding-top:33.333333%;position:relative;width:33.333333%}
+#mas-proyectos-cuadros a h3 {display:block;left:50%;position:absolute;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);color:#fff;text-align:center;text-shadow:0 0 7px #000;width:calc(100% - 40px);z-index:2;margin-bottom:1.25em;font-family:"Open Sans";font-weight:800;font-style:normal;text-transform:uppercase;font-size:23px;line-height:36px;letter-spacing:3px}
+#mas-proyectos-cuadros a h3 p {margin-top:.75em}
+#mas-proyectos-cuadros a img {display:none}
+#mas-proyectos-cuadros a span {background-color:#00000017;display:block;position:absolute;top:0;left:0;right:0;bottom:0;z-index:1}
+#mas-proyectos-cuadros a:hover span {background-color:rgba(0,0,0,.25)}
+#mas-proyectos-cuadros .content {background-color:#fff;overflow:hidden}
+@media screen and (max-width:1200px) and (min-width:999px) {
+#mas-proyectos-cuadros .content {width:100%}
+}
+@media screen and (max-width:999px) {
+#mas-proyectos-cuadros .content {width:100%}
+#mas-proyectos-cuadros .content {width:100%!important}
+}
+@media screen and (max-width:767px) {
+#mas-proyectos-cuadros {background:#fff}
+}
+@media screen and (max-width:479px) {
+#mas-proyectos-cuadros a {padding-top:100%;width:100%}
+#mas-proyectos-cuadros a h3 {font-size:2.25em}
+#mas-proyectos-cuadros .content {padding-bottom:10px}
+}
+/* La referencia solicita Open Sans 700 para el rótulo de peso CSS 800. */
+@font-face {
+  font-family: "Open Sans Proyectos";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/opensans/v44/memvYaGs126MiZpBA-UvWbX2vVnXBbObj2OVTS-muw.woff2") format("woff2");
+}
+/* Integración en Inicio. Conserva el ancho y la posición del título y el enlace. */
+#contenido > .mas-v9 { width: auto; }
+.mas-v9 > .marco { width: min(1190px, calc(100% - 10px)); }
+#mas-proyectos-cuadros { margin-block: 36px; font-size: 13.333333px; }
+#mas-proyectos-cuadros .content { display: block; }
+#mas-proyectos-cuadros a { text-decoration: none; background-origin: padding-box; }
+#mas-proyectos-cuadros a h3 {
+  box-sizing: content-box;
+  text-wrap: wrap;
+  margin-top: 0;
+  font-family: "Open Sans Proyectos", "Open Sans";
+  text-shadow: 0 0 7px #000, 0 0 0 #000, 1px 0 #000, -1px 0 #000, 0 1px #000, 0 -1px #000;
+}
+#mas-proyectos-cuadros a img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+#mas-proyectos-cuadros a:focus-visible { outline: 2px solid #fff; outline-offset: -9px; }
 </style>
 </head>
 <body>
@@ -760,46 +817,20 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
   </article>
 </div>
 
-<section class="marco mas-v9" aria-labelledby="mas-obras">
-<h2 id="mas-obras">Más proyectos</h2>
-<div class="reticula obras-v9">
-    <figure class="apaisada">
-        <a href="../proyectos/restaurante-malafacha/" aria-label="Malafacha">
-        <img src="../inicio-v11/files/img/base/0000000001.jpg" data-recorte="malafacha" width="840" height="472" alt="" loading="lazy" decoding="async">
-        Malafacha        </a>
-    </figure>
-    <figure class="apaisada">
-        <a href="../proyectos/vivienda-pisuerga/" aria-label="Vivienda Pisuerga">
-        <img src="../inicio-v11/files/img/base/0000000002.jpg" data-recorte="pisuerga" width="840" height="472" alt="" loading="lazy" decoding="async">
-        Vivienda Pisuerga        </a>
-    </figure>
-    <figure class="apaisada">
-        <a href="../proyectos/cafeteria-terracotta/" aria-label="Terracotta">
-        <img src="../inicio-v11/files/img/base/0000000003.jpg" data-recorte="terracotta" width="1000" height="562" alt="" loading="lazy" decoding="async">
-        Terracotta        </a>
-    </figure>
-    <figure class="vertical">
-        <a href="../proyectos/zapateria-paparazzo/" aria-label="Paparazzo">
-        <img src="../inicio-v11/files/img/base/0000000004.jpg" data-recorte="paparazzo" width="483" height="604" alt="" loading="lazy" decoding="async">
-        Paparazzo        </a>
-    </figure>
-    <figure class="vertical">
-        <a href="../proyectos/vermuteria-la-geniaaall/" aria-label="La Geniaaall">
-        <img src="../inicio-v11/files/img/base/0000000005.jpg" width="640" height="800" alt="" loading="lazy" decoding="async">
-        La Geniaaall        </a>
-    </figure>
-    <figure class="vertical">
-        <a href="../proyectos/vivienda-muro/" aria-label="Vivienda Muro">
-        <img src="../inicio-v11/files/img/base/0000000006.jpg" data-recorte="muro" width="700" height="875" alt="" loading="lazy" decoding="async">
-        Vivienda Muro        </a>
-    </figure>
-    <figure class="vertical">
-        <a href="../proyectos/apartamento-cid/" aria-label="Apartamento Cid">
-        <img src="../inicio-v11/files/img/base/0000000007.jpg" data-recorte="cid" width="612" height="765" alt="" loading="lazy" decoding="async">
-        Apartamento Cid        </a>
-    </figure>
+<section class="mas-v9" aria-labelledby="mas-obras">
+<div class="marco"><h2 id="mas-obras">Más proyectos</h2></div>
+<div id="mas-proyectos-cuadros" class="furniture-gallery">
+<div class="content">
+    <a href="../proyectos/restaurante-malafacha/"><h3>Malafacha</h3><img src="../inicio-v11/files/img/base/0000000001.jpg" width="840" height="472" alt="" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+    <a href="../proyectos/vivienda-pisuerga/"><h3>Vivienda Pisuerga</h3><img src="../inicio-v11/files/img/base/0000000002.jpg" width="840" height="472" alt="" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+    <a href="../proyectos/cafeteria-terracotta/"><h3>Terracotta</h3><img src="../inicio-v11/files/img/base/0000000003.jpg" width="1000" height="562" alt="" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+    <a href="../proyectos/zapateria-paparazzo/"><h3>Paparazzo</h3><img src="../inicio-v11/files/img/base/0000000004.jpg" width="483" height="604" alt="" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+    <a href="../proyectos/vermuteria-la-geniaaall/"><h3>La Geniaaall</h3><img src="../inicio-v11/files/img/base/0000000005.jpg" width="640" height="800" alt="" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+    <a href="../proyectos/vivienda-muro/"><h3>Vivienda Muro</h3><img src="../inicio-v11/files/img/base/0000000006.jpg" width="700" height="875" alt="" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
+    <a href="../proyectos/apartamento-cid/"><h3>Apartamento Cid</h3><img src="../inicio-v11/files/img/base/0000000007.jpg" width="612" height="765" alt="" loading="lazy" decoding="async"><span aria-hidden="true"></span></a>
 </div>
-<a class="enlace" href="../proyectos/">Ver todos los proyectos</a>
+</div>
+<div class="marco"><a class="enlace" href="../proyectos/">Ver todos los proyectos</a></div>
 </section>
 
 <section class="marco inicio-seccion inicio-trabajo">
