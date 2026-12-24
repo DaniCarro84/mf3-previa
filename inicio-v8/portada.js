@@ -24,6 +24,7 @@ let fallos = 0;
 let reloj;
 
 const variante = () => movil.matches ? "movil" : "escritorio";
+const secuencia = () => tiempos?.encuadres[variante()];
 const quieta = () => movimiento.matches || ahorro.matches || red?.saveData;
 const animable = () => tiempos?.secuencia && !quieta();
 
@@ -37,41 +38,52 @@ function marcar(fase) {
 }
 
 function proyectarRotulos() {
-  const encuadre = tiempos?.encuadres[variante()];
+  const encuadre = secuencia();
   if (!encuadre) return;
   const { width, height } = escena.getBoundingClientRect();
   const escala = Math.max(width / encuadre.ancho, height / encuadre.alto);
   const ancho = encuadre.ancho * escala;
   const alto = encuadre.alto * escala;
+  const caja = escena.getBoundingClientRect();
 
   for (const rotulo of piezas) {
     const pieza = encuadre.piezas[rotulo.dataset.pieza];
     const x = ancho * pieza.x_porcentaje / 100 - (ancho - width) / 2;
     const y = alto * pieza.y_porcentaje / 100 - (alto - height) * 0.54;
-    rotulo.style.setProperty("--punto-x", x + "px");
-    rotulo.style.setProperty("--punto-y", y + "px");
+    const texto = rotulo.querySelector("span");
+    const etiqueta = texto.getBoundingClientRect();
+    const bordeX = etiqueta.right - caja.left;
+    const bordeY = etiqueta.bottom - caja.top;
+    const linea = rotulo.querySelector("path");
+    const codo = bordeX + 12;
+    const recorrido = movil.matches && rotulo.dataset.pieza === "bastidor"
+      ? `H ${codo} V ${bordeY}`
+      : `L ${codo} ${bordeY}`;
+    linea.setAttribute("d", `M ${x} ${y} ${recorrido} H ${etiqueta.left - caja.left}`);
     rotulo.dataset.dentro = String(x >= 0 && x <= width && y >= 0 && y <= height);
   }
   rotular(video.hidden ? null : video.currentTime);
 }
 
 function rotular(segundo) {
-  const configuracion = tiempos?.encuadres[variante()].piezas;
+  const configuracion = secuencia()?.piezas;
   const fija = video.hidden && portada.dataset.fase === "ingenieria";
-  const animada = segundo !== null && segundo >= tiempos?.solidos.inicio && segundo < tiempos.fin_visibilidad_maqueta;
-  rotulos.hidden = !configuracion || (!fija && !animada);
-  if (rotulos.hidden) return;
   for (const rotulo of piezas) {
-    const datos = configuracion[rotulo.dataset.pieza];
-    rotulo.hidden = rotulo.dataset.dentro !== "true" || (!fija && (
-      segundo < datos.senalable.inicio || segundo >= datos.senalable.fin
-    ));
+    const intervalo = configuracion?.[rotulo.dataset.pieza]?.senalable;
+    const t = segundo ?? -1;
+    const opacidad = fija ? 1 : intervalo ? Math.max(0, Math.min(1,
+      (t - intervalo.inicio) / tiempos.fundido, (intervalo.fin - t) / tiempos.fundido
+    )) : 0;
+    const visible = rotulo.dataset.dentro === "true" && opacidad > 0;
+    rotulo.style.opacity = visible ? opacidad : 0;
+    rotulo.setAttribute("aria-hidden", String(!visible));
   }
 }
 
 function sincronizar(segundo) {
-  const fase = segundo < tiempos.solidos.inicio || segundo >= tiempos.vuelta.inicio + 0.55 ? "arquitectura" :
-    segundo < tiempos.color.inicio ? "ingenieria" : "diseno";
+  const datos = secuencia();
+  const fase = segundo < datos.solidos.inicio || segundo >= datos.vuelta.inicio + 0.55 ? "arquitectura" :
+    segundo < datos.color.inicio ? "ingenieria" : "diseno";
   marcar(fase);
   rotular(segundo);
 }
@@ -179,7 +191,8 @@ for (const boton of controles) {
     const fase = boton.closest(".disciplina").dataset.disciplina;
     if (retenida === fase && animable()) {
       retenida = null;
-      const inicio = { arquitectura: tiempos.linea.inicio, ingenieria: tiempos.fin_visibilidad_maqueta - 0.4, diseno: tiempos.quieta.inicio };
+      const datos = secuencia();
+      const inicio = { arquitectura: datos.linea.inicio, ingenieria: datos.solidos.inicio, diseno: datos.quieta.inicio };
       estado.textContent = "Secuencia reanudada desde " + nombres[fase] + ".";
       reproducir(inicio[fase], fase);
       return;
@@ -210,6 +223,7 @@ menu.addEventListener("keydown", evento => {
 });
 
 new ResizeObserver(proyectarRotulos).observe(escena);
+document.fonts.ready.then(proyectarRotulos);
 movil.addEventListener("change", () => {
   detener();
   mostrarFija(retenida || "diseno").then(() => reproducir());

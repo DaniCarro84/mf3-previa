@@ -6,19 +6,261 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Estudio de arquitectura, ingeniería y diseño en Valladolid. Proyectamos, calculamos y construimos viviendas y espacios de negocio.">
   <title>Mediterranean Fusion · Arquitectura, Ingeniería y Diseño en Valladolid</title>
-  <link rel="preload" as="image" media="(max-width: 680px)" href="media/foto-movil.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" media="(max-width: 680px)" href="media/foto-movil.avif" fetchpriority="high">
   <link rel="icon" href="media/arbol.webp" type="image/webp">
-  <link rel="stylesheet" href="inicio.css">
-  <script src="tiempos.js" defer></script>
-  <script src="portada.js" defer></script>
+  <style>
+﻿@font-face {
+  font-family: "Open Sans";
+  src: url("media/open-sans.woff2") format("woff2");
+  font-weight: 400 650;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Slab";
+  src: url("media/roboto-slab.woff2") format("woff2");
+  font-weight: 350;
+  font-display: swap;
+}
+:root {
+  --tinta: #151515;
+  --papel: #f0efec;
+  --filete: #c5c2bc;
+  --margen: clamp(24px, 6vw, 150px);
+  --calle: clamp(12px, 2vw, 34px);
+  --aire: clamp(68px, 9.5vw, 174px);
+  --titulo: "Roboto Slab", Georgia, serif;
+  --texto: "Open Sans", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 92px; }
+body { margin: 0; color: var(--tinta); background: white; font: 400 clamp(17px, 1.24vw, 19px)/1.62 var(--texto); }
+h1, h2, h3, p, figure, ul { margin: 0; }
+h2, h3 { font-family: var(--titulo); font-weight: 350; line-height: 1.07; letter-spacing: -.042em; text-wrap: balance; }
+h2 { font-size: clamp(39px, 5.2vw, 100px); }
+h3 { font-size: clamp(30px, 3.65vw, 64px); }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .27em; text-decoration-thickness: 1px; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.solo-lectura, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 8px 16px; color: white; background: #000; }
+.marco { width: min(1760px, calc(100% - 2 * var(--margen))); margin-inline: auto; }
+.reticula { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--calle); }
+.texto { max-width: 66ch; }
+p + p { margin-top: .75em; }
+.enlace { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: 16px; font-weight: 650; }
+.enlace:hover, footer a:hover { text-decoration-thickness: 2px; }
+figure img { width: 100%; height: auto; }
+figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45; }
+
+.cabecera { position: sticky; top: 0; z-index: 5; height: 80px; background: #fff; }
+.cabecera-interior { position: relative; display: flex; align-items: center; justify-content: flex-end; height: 100%; }
+.marca { position: absolute; top: 0; left: 0; z-index: 1; display: grid; place-items: center; width: 100px; height: 90px; color: white; background: #000; }
+.marca:focus-visible { outline-offset: -5px; }
+.marca .nombre, .menu-movil { display: none; }
+.menu { display: flex; list-style: none; padding: 0; gap: clamp(15px, 1.8vw, 28px); }
+.menu a { display: flex; align-items: center; min-height: 44px; font-size: 13px; letter-spacing: 1.7px; text-transform: uppercase; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+
+.portada { --fondo: #111; --activo: #fff; --atenuado: #b6b6b6; --separador: #545454; --franja: 152px; }
+.portada[data-fase="arquitectura"] { --fondo: #fff; --activo: #141414; --atenuado: #565656; --separador: #c9c9c9; }
+.portada[data-fase="ingenieria"] { --fondo: #e4e3df; --activo: #141414; --atenuado: #51514f; --separador: #a9a8a4; }
+.escena { position: relative; overflow: clip; isolation: isolate; background: var(--papel); height: min(56.25vw, max(350px, 33vw, calc(100svh - 80px - var(--franja)))); }
+.escena .vista, .escena video, .rotulos { position: absolute; inset: 0; width: 100%; height: 100%; }
+.escena .vista { background: center / cover no-repeat; }
+.escena img, .escena video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; }
+.escena video { z-index: 1; }
+.rotulos { z-index: 2; overflow: clip; pointer-events: none; }
+.rotulo { position: absolute; inset: 0; color: #141414; opacity: 0; }
+.rotulo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rotulo path { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.rotulo span {
+  position: absolute;
+  left: 6%;
+  top: var(--rotulo-y);
+  width: max-content;
+  max-width: min(28%, 31ch);
+  padding-block-end: 4px;
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 650;
+  line-height: 1.36;
+}
+.rotulo b { display: block; font-weight: inherit; white-space: nowrap; }
+.rotulo[data-pieza="estanteria"] { --rotulo-y: 44%; }
+.rotulo[data-pieza="bastidor"] { --rotulo-y: 76%; }
+.rotulo[data-pieza="placas"] { --rotulo-y: 12%; }
+.franja { position: relative; background: var(--fondo); color: var(--tinta-durante-fundido, var(--atenuado)); }
+.portada[data-fase="ingenieria"][data-fase-anterior="arquitectura"] .franja,
+.portada[data-fase="arquitectura"][data-fase-anterior="ingenieria"] .franja { transition: background-color .32s ease; }
+/* El cambio de tinta se produce en el gris que admite blanco y negro con 4,5:1. */
+.portada[data-fase="diseno"][data-fase-anterior]:not([data-fase-anterior="diseno"]) .franja { animation: oscurecer .32s linear; }
+.portada[data-fase-anterior="diseno"]:not([data-fase="diseno"]) .franja { animation: aclarar .32s linear; }
+.portada[data-fase-anterior="arquitectura"] { --fondo-anterior: #fff; }
+.portada[data-fase-anterior="ingenieria"] { --fondo-anterior: #e4e3df; }
+@keyframes oscurecer {
+  0% { background-color: var(--fondo-anterior); --tinta-durante-fundido: #000; }
+  49.99% { background-color: #757575; --tinta-durante-fundido: #000; }
+  50% { background-color: #757575; --tinta-durante-fundido: #fff; }
+  100% { background-color: #111; --tinta-durante-fundido: #fff; }
+}
+@keyframes aclarar {
+  0% { background-color: #111; --tinta-durante-fundido: #fff; }
+  49.99% { background-color: #757575; --tinta-durante-fundido: #fff; }
+  50% { background-color: #757575; --tinta-durante-fundido: #000; }
+  100% { background-color: var(--fondo); --tinta-durante-fundido: #000; }
+}
+.disciplinas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; min-height: var(--franja); padding-block: 18px; }
+.disciplina { display: flex; flex-direction: column; justify-content: center; padding-inline: var(--calle); border-inline-start: 1px solid var(--separador); }
+.disciplina:first-child { padding-inline-start: 0; border: 0; }
+.disciplina:last-child { padding-inline-end: 0; }
+.portada[data-fase="arquitectura"] [data-disciplina="arquitectura"],
+.portada[data-fase="ingenieria"] [data-disciplina="ingenieria"],
+.portada[data-fase="diseno"] [data-disciplina="diseno"] { color: var(--tinta-durante-fundido, var(--activo)); }
+.disciplina button, .nombre-fijo {
+  display: block;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 350 clamp(27px, 4.15vw, 80px)/1.04 var(--titulo);
+  letter-spacing: -.046em;
+  text-align: left;
+}
+@media (hover: hover) { .disciplina button:hover { text-decoration: underline 1px; text-underline-offset: .12em; } }
+.disciplina p { margin-top: 9px; font-size: clamp(13px, 1.16vw, 18px); line-height: 1.38; }
+
+.promesa { padding-block: var(--aire); align-items: center; }
+.promesa h2, .arquitectura h2 { grid-column: 1 / 8; }
+.promesa .texto, .arquitectura .texto { grid-column: 8 / -1; }
+.promesa h2 { font-size: clamp(44px, 6.15vw, 116px); }
+.ingenieria { background: var(--papel); padding-block: var(--aire); }
+.mesa-reticula { align-items: start; row-gap: clamp(20px, 4vw, 70px); }
+.mesa-texto { grid-column: 2 / 10; }
+.mesa-texto h2 { margin-bottom: 32px; }
+.mesa-texto h2 span { white-space: nowrap; }
+.mesa-foto { grid-column: 2 / 12; }
+.mesa-foto img { aspect-ratio: 3 / 2; object-fit: cover; }
+.detalle img { aspect-ratio: 1200 / 690; object-fit: contain; }
+.bastidor { grid-column: 2 / 7; }
+.placas { grid-column: 7 / 12; }
+.arquitectura > .marco { padding-block: var(--aire) clamp(36px, 5.3vw, 88px); align-items: start; }
+.arquitectura h2 { max-width: 13ch; }
+.patio img { aspect-ratio: 1.88; object-fit: cover; object-position: center; }
+.cocina { padding-block: var(--aire); align-items: start; row-gap: clamp(26px, 5vw, 84px); }
+.cocina h2 { grid-column: 1 / 8; }
+.cocina .texto { grid-column: 8 / -1; }
+.cocina-abierta { grid-column: 1 / -1; }
+.cocina-abierta img { aspect-ratio: 3 / 2; object-fit: cover; }
+.obras { background: var(--papel); padding-block: var(--aire); }
+.obras-cabecera { display: flex; justify-content: space-between; align-items: end; margin-bottom: clamp(28px, 5.5vw, 86px); gap: 18px; }
+.obras-cabecera a { flex-shrink: 0; }
+.obras-fotos { gap: 24px; align-items: start; }
+.obras-fotos > :nth-child(1) { grid-column: 1 / 9; }
+.obras-fotos > :nth-child(2) { grid-column: 9 / -1; }
+.obras-fotos > :nth-child(3) { grid-column: 1 / 5; }
+.obras-fotos > :nth-child(4) { grid-column: 5 / -1; }
+.obras-fotos > :nth-child(n+5) { grid-column: 1 / -1; }
+.obras-fotos img { height: clamp(220px, 33vw, 600px); object-fit: cover; }
+.obras-fotos > :nth-child(n+5) img { height: auto; aspect-ratio: 2 / 1; }
+
+.empezar { padding-block: var(--aire); }
+.entradas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5.5vw, 100px); }
+.entrada { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 16px; align-items: start; }
+.entrada h3 { min-height: 2.14em; font-size: clamp(28px, 3.55vw, 62px); text-wrap: initial; }
+.entrada p { max-width: 52ch; }
+.entrada .enlace { justify-self: start; margin-top: 0; }
+.primera-visita { border-top: 1px solid var(--filete); margin-top: clamp(42px, 6.5vw, 105px); padding-top: clamp(28px, 4.5vw, 65px); }
+.primera-visita h3 { grid-column: 1 / 6; font-size: clamp(28px, 3vw, 51px); }
+.primera-visita .texto { grid-column: 6 / -1; }
+.contacto, footer { background: #111; color: #fff; }
+.contacto .marco { padding-block: clamp(55px, 7.6vw, 125px); align-items: center; }
+.contacto h2 { grid-column: 1 / 9; }
+.contacto-enlaces { grid-column: 9 / -1; display: flex; flex-direction: column; align-items: flex-start; }
+.contacto .enlace { margin-top: 0; }
+.telefono { font: 350 clamp(24px, 2.5vw, 40px)/1.3 var(--titulo); padding-block: 7px; text-decoration: none; }
+.telefono:hover { text-decoration: underline; }
+.pie { border-top: 1px solid #525252; padding-block: 32px 45px; font-size: 14px; gap: 18px var(--calle); }
+.pie .direccion { grid-column: span 6; }
+.pie .direccion a { margin-top: 5px; display: inline-flex; }
+.pie nav { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; }
+.pie a { padding-block: 5px; text-decoration: none; }
+
+@media (max-width: 980px) {
+  .cabecera { background: #000; color: white; }
+  .marca { width: auto; height: 80px; display: flex; gap: 8px; }
+  .marca .arbol { width: 45px; height: auto; }
+  .marca .nombre { display: block; width: 120px; height: 56px; object-fit: contain; }
+  .menu-escritorio { display: none; }
+  .menu-movil { display: block; }
+  .menu-movil summary { display: grid; place-items: center; width: 48px; height: 48px; list-style: none; }
+  .menu-movil summary::-webkit-details-marker { display: none; }
+  .cuadrados { display: grid; grid-template: repeat(2, 1fr) / repeat(2, 1fr); gap: 5px; width: 26px; height: 26px; }
+  .cuadrados i { background: white; }
+  .menu-movil[open] .cuadrados i:nth-child(even) { background: #b6b6b6; }
+  .menu-movil nav { position: absolute; inset: 80px calc(-1 * var(--margen)) auto; background: #000; padding: 8px var(--margen) 24px; max-height: calc(100dvh - 80px); overflow: auto; }
+  .menu { display: block; }
+  .menu li + li { border-top: 1px solid #393939; }
+  .portada { --franja: 128px; }
+  .salto-amplio { display: none; }
+}
+@media (max-width: 680px) {
+  .portada { --franja: 228px; }
+  .escena { height: auto; aspect-ratio: 4 / 5; }
+  .disciplinas { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 64px; padding-block: 18px; }
+  .disciplina { justify-content: center; border: 0; padding: 0; }
+  .disciplina:first-child { justify-content: flex-start; }
+  .disciplina:last-child { justify-content: flex-end; }
+  .disciplina + .disciplina { border-top: 1px solid var(--separador); }
+  .disciplina button, .nombre-fijo { min-height: 44px; font-size: clamp(33px, 9.1vw, 43px); }
+  .disciplina p { margin-top: 0; font-size: 15px; }
+  .portada[data-controles] .disciplina:has(button[aria-pressed="false"]) p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rotulo span { max-width: 54%; font-size: clamp(11px, 3.08vw, 14px); }
+  .rotulo[data-pieza="estanteria"] { --rotulo-y: 37%; }
+  .rotulo[data-pieza="estanteria"] span { max-width: 22%; }
+  .rotulo[data-pieza="bastidor"] { --rotulo-y: 89%; }
+  .rotulo[data-pieza="placas"] { --rotulo-y: 8%; }
+  .reticula:not(.pie, .obras-fotos, .mesa-reticula) { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
+  .mesa-reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .mesa-texto, .mesa-foto { grid-column: 1 / -1; }
+  .mesa-texto h2 { margin-bottom: 19px; }
+  .bastidor, .placas { grid-column: auto; }
+  .patio img { aspect-ratio: 4 / 3; }
+  .cocina .texto { margin-bottom: 10px; }
+  .obras-cabecera { align-items: center; }
+  .obras-fotos { display: flex; flex-direction: column; align-items: stretch; }
+  .obras-fotos img, .obras-fotos > :nth-child(n+5) img { height: auto; aspect-ratio: auto; }
+  .entrada { display: block; }
+  .entrada h3 { min-height: 0; margin-bottom: 11px; }
+  .entrada .enlace { margin-top: 5px; }
+  .entrada + .entrada { border-top: 1px solid var(--filete); padding-top: 22px; }
+  .contacto-enlaces { gap: 2px; }
+  .pie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pie .direccion, .pie nav { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
+  .portada .franja { transition: none !important; animation: none !important; }
+}
+.portada[data-ahorro] .franja { transition: none !important; animation: none !important; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="cabecera">
     <div class="marco cabecera-interior">
       <a class="marca" href="./index.html" aria-label="Mediterranean Fusion · Inicio">
-        <img class="arbol" src="media/arbol.webp" width="70" height="65" alt="">
-        <img class="nombre" src="media/marca-movil.webp" width="120" height="56" alt="">
+        <img class="arbol" src="media/arbol.webp" fetchpriority="low" width="70" height="65" alt="">
+        <img class="nombre" src="media/marca-movil.webp" fetchpriority="low" width="120" height="56" alt="">
       </a>
       <nav class="menu-escritorio" aria-label="Principal">
         <ul class="menu">
@@ -51,6 +293,7 @@
     <section class="portada" aria-label="De la línea al color" data-fase="diseno">
       <div class="escena" id="escena">
         <picture class="vista" data-vista="diseno">
+          <source media="(max-width: 680px)" type="image/avif" srcset="media/foto-movil.avif">
           <source media="(max-width: 680px)" srcset="media/foto-movil.webp">
           <source type="image/avif" srcset="media/foto-escritorio.avif 1920w, media/foto-grande.avif 2880w" sizes="100vw">
           <img class="foto-inicial" src="media/foto-escritorio.webp" width="1920" height="1080" fetchpriority="high"
@@ -59,10 +302,10 @@
         <div class="vista" data-vista="arquitectura" role="img" aria-label="Dibujo de la sala de catas en perspectiva." hidden></div>
         <div class="vista" data-vista="ingenieria" role="img" aria-label="Maqueta de la sala con la mesa, la estantería y las placas radiantes montadas." hidden></div>
         <video muted playsinline preload="none" aria-hidden="true" hidden></video>
-        <div class="rotulos" hidden>
-          <div class="rotulo" data-pieza="estanteria" hidden><span>Estantería fabricada a medida.</span></div>
-          <div class="rotulo" data-pieza="bastidor" hidden><span>Mesa de nueve metros. Estructura de acero.</span></div>
-          <div class="rotulo" data-pieza="placas" hidden><span>Placas radiantes suspendidas. Calientan a quien cata, no la sala.</span></div>
+        <div class="rotulos">
+          <div class="rotulo" data-pieza="estanteria" aria-hidden="true"><svg aria-hidden="true"><path/></svg><span>Estantería fabricada a medida.</span></div>
+          <div class="rotulo" data-pieza="bastidor" aria-hidden="true"><svg aria-hidden="true"><path/></svg><span><b>Mesa de nueve metros.</b><b>Estructura de acero.</b></span></div>
+          <div class="rotulo" data-pieza="placas" aria-hidden="true"><svg aria-hidden="true"><path/></svg><span>Placas radiantes suspendidas. Calientan a quien cata, no la sala.</span></div>
         </div>
       </div>
       <div class="franja">
@@ -98,21 +341,21 @@
     <section class="ingenieria" id="del-plano-a-la-obra" aria-labelledby="mesa">
       <div class="marco reticula mesa-reticula">
         <div class="mesa-texto texto">
-          <h2 id="mesa">Todos a la misma mesa</h2>
+          <h2 id="mesa">Todos a la <span>misma mesa</span></h2>
           <p>En una cata quieres que todos compartan la misma mesa y poder servir el vino sin pedir a nadie que se levante.</p>
           <p>Aquí la mesa mide nueve metros. Para saber si cabía, había que dibujar también las sillas retiradas y comprobar el paso junto a los botelleros. Los apoyos de acero quedan hacia dentro para que puedas sentarte con comodidad.</p>
           <p>Las placas del techo calientan a quien cata sin subir la temperatura de toda la sala.</p>
           <a class="enlace" href="../interiorismo/index.html">Diseñar mi local</a>
         </div>
         <figure class="mesa-foto">
-          <picture><source media="(max-width: 680px)" srcset="media/sala-detalle-m.webp"><img src="media/sala-detalle.webp" srcset="media/sala-detalle.webp 1280w, media/sala-detalle-xl.webp 2400w" sizes="44vw" width="1280" height="1255" alt="La mesa larga de madera y las filas de sillas bajo los paneles radiantes suspendidos." loading="lazy" decoding="async"></picture>
+          <picture><source media="(max-width: 680px)" srcset="media/sala-detalle-m.webp"><img src="media/sala-detalle.webp" srcset="media/sala-detalle.webp 1280w, media/sala-detalle-xl.webp 2400w" sizes="74vw" width="1280" height="853" alt="La mesa larga de madera y las filas de sillas bajo los paneles radiantes suspendidos." loading="lazy" decoding="async"></picture>
         </figure>
         <figure class="detalle bastidor">
-          <img src="media/bastidor.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Bastidor de acero, con sus apoyos retranqueados y la encimera separada en la maqueta.">
+          <img src="media/bastidor.webp" width="1200" height="690" loading="lazy" decoding="async" alt="Bastidor de acero, con sus apoyos retranqueados y la encimera separada en la maqueta.">
           <figcaption>Bastidor de la mesa · Maqueta</figcaption>
         </figure>
         <figure class="detalle placas">
-          <img src="media/placas.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Maqueta de las placas radiantes suspendidas sobre la mesa.">
+          <img src="media/placas.webp" width="1200" height="690" loading="lazy" decoding="async" alt="Maqueta de las placas radiantes suspendidas sobre la mesa.">
           <figcaption>Placas radiantes · Maqueta</figcaption>
         </figure>
       </div>
@@ -140,12 +383,8 @@
         <a class="enlace" href="../reformas/index.html#cigu">Comparar las dos soluciones</a>
       </div>
       <figure class="cocina-abierta">
-        <picture><source media="(max-width: 680px)" srcset="media/cocina-abierta-m.webp"><img src="media/cocina-abierta.webp" srcset="media/cocina-abierta.webp 1280w, media/cocina-abierta-xl.webp 2400w" sizes="51vw" width="1280" height="960" alt="Isla negra abierta a la zona de estar, con frentes de madera y lámparas colgantes." loading="lazy" decoding="async"></picture>
+        <picture><source media="(max-width: 680px)" srcset="media/cocina-abierta-m.webp"><img src="media/cocina-abierta.webp" srcset="media/cocina-abierta.webp 1280w, media/cocina-abierta-xl.webp 2400w" sizes="88vw" width="1280" height="853" alt="Isla negra abierta a la zona de estar, con frentes de madera y lámparas colgantes." loading="lazy" decoding="async"></picture>
         <figcaption>Una isla abierta al salón</figcaption>
-      </figure>
-      <figure class="cocina-cerrada">
-        <picture><source media="(max-width: 680px)" srcset="media/cocina-cerrada-m.webp"><img src="media/cocina-cerrada.webp" srcset="media/cocina-cerrada.webp 1026w" sizes="30vw" width="1026" height="1026" alt="Carpintería de madera acristalada que permite separar la cocina del salón." loading="lazy" decoding="async"></picture>
-        <figcaption>Una carpintería para separar las estancias</figcaption>
       </figure>
     </section>
 
@@ -156,10 +395,12 @@
           <a class="enlace" href="../proyectos/index.html">Ver proyectos</a>
         </div>
         <div class="reticula obras-fotos">
-          <figure><picture><source media="(max-width: 680px)" srcset="media/salon-reforma-m.webp"><img src="media/salon-reforma.webp" srcset="media/salon-reforma.webp 1280w, media/salon-reforma-xl.webp 2400w" sizes="51vw" width="1280" height="853" alt="Comedor de un apartamento reformado, con luminarias suspendidas y el salón al fondo." loading="lazy" decoding="async"></picture><figcaption>Vivienda, reforma integral</figcaption></figure>
-          <figure><picture><source media="(max-width: 680px)" srcset="media/cafeteria-m.webp"><img src="media/cafeteria.webp" srcset="media/cafeteria.webp 1280w, media/cafeteria-xl.webp 2400w" sizes="30vw" width="1280" height="1422" alt="Mesas y sillas junto a un banco corrido, sobre el suelo rojizo de la cafetería." loading="lazy" decoding="async"></picture><figcaption>Cafetería, interiorismo</figcaption></figure>
-          <figure><picture><source media="(max-width: 680px)" srcset="media/vivienda-m.webp"><img src="media/vivienda.webp" srcset="media/vivienda.webp 1280w, media/vivienda-xl.webp 2400w" sizes="36vw" width="1280" height="1185" alt="Salón con una estantería a medida entre el sofá y el balcón." loading="lazy" decoding="async"></picture><figcaption>Vivienda, mobiliario a medida</figcaption></figure>
-          <figure><picture><source media="(max-width: 680px)" srcset="media/gimnasio-m.webp"><img src="media/gimnasio.webp" srcset="media/gimnasio.webp 1280w, media/gimnasio-xl.webp 2400w" sizes="36vw" width="1280" height="826" alt="Zona de estar del gimnasio junto a una ventana interior desde la que se ve el cuadrilátero." loading="lazy" decoding="async"></picture><figcaption>Gimnasio, rehabilitación interior</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/mobiliario-m.webp"><img src="media/mobiliario.webp" srcset="media/mobiliario.webp 1280w, media/mobiliario-xl.webp 2400w" sizes="58vw" width="1280" height="771" alt="Estantería abierta de madera que enmarca el salón." loading="lazy" decoding="async"></picture><figcaption>Vivienda, mobiliario a medida</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/comedor-luz-m.webp"><img src="media/comedor-luz.webp" srcset="media/comedor-luz.webp 1280w, media/comedor-luz-xl.webp 2400w" sizes="29vw" width="1280" height="1580" alt="Una línea de iluminación empotrada recorre el techo del comedor." loading="lazy" decoding="async"></picture><figcaption>Cafetería, iluminación e interiorismo</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/cupula-m.webp"><img src="media/cupula.webp" srcset="media/cupula.webp 1280w, media/cupula-xl.webp 2400w" sizes="29vw" width="1280" height="1580" alt="La escalera se abre a una cúpula de estructura radial con lucernarios." loading="lazy" decoding="async"></picture><figcaption>Vivienda, recuperación de una cúpula</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/sala-entrenamiento-m.webp"><img src="media/sala-entrenamiento.webp" srcset="media/sala-entrenamiento.webp 1280w, media/sala-entrenamiento-xl.webp 2400w" sizes="58vw" width="1280" height="771" alt="Sacos alineados bajo la estructura vista de una sala de entrenamiento." loading="lazy" decoding="async"></picture><figcaption>Gimnasio, rehabilitación interior</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/fachada-hormigon-m.webp"><img src="media/fachada-hormigon.webp" srcset="media/fachada-hormigon.webp 1280w, media/fachada-hormigon-xl.webp 2400w" sizes="88vw" width="1280" height="640" alt="Huecos iluminados en una fachada de hormigón, al anochecer." loading="lazy" decoding="async"></picture><figcaption>Vivienda, obra nueva</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/comedor-cristal-m.webp"><img src="media/comedor-cristal.webp" srcset="media/comedor-cristal.webp 1280w, media/comedor-cristal-xl.webp 2400w" sizes="88vw" width="1280" height="640" alt="El pavimento de la sala se extiende hasta el cerramiento acristalado." loading="lazy" decoding="async"></picture><figcaption>Restaurante, reforma interior</figcaption></figure>
         </div>
       </div>
     </section>
@@ -205,5 +446,7 @@
       <nav aria-label="Información legal"><a href="../aviso-legal/index.html">Aviso Legal</a><a href="../politica-de-privacidad/index.html">Política de Privacidad</a><a href="../politica-de-cookies/index.html">Política de Cookies</a></nav>
     </div>
   </footer>
+  <script src="tiempos.js" defer></script>
+  <script src="portada.js" defer></script>
 </body>
 </html>
