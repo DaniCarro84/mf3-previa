@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Estudio de arquitectura, ingeniería y diseño en Valladolid. Proyectamos, calculamos y construimos viviendas y espacios de negocio.">
+  <title>Mediterranean Fusion · Arquitectura, Ingeniería y Diseño en Valladolid</title>
+  <link rel="preload" as="image" media="(max-width: 680px)" href="media/foto-movil.webp" fetchpriority="high">
+  <link rel="icon" href="media/arbol.webp" type="image/webp">
+  <link rel="stylesheet" href="inicio.css">
+  <script src="tiempos.js" defer></script>
+  <script src="portada.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="marco cabecera-interior">
+      <a class="marca" href="./index.html" aria-label="Mediterranean Fusion · Inicio">
+        <img class="arbol" src="media/arbol.webp" width="70" height="65" alt="">
+        <img class="nombre" src="media/marca-movil.webp" width="120" height="56" alt="">
+      </a>
+      <nav class="menu-escritorio" aria-label="Principal">
+        <ul class="menu">
+          <li><a href="../proyectos/index.html">Proyectos</a></li>
+          <li><a href="../nosotros/index.html">Quiénes somos</a></li>
+          <li><a href="../que-hacemos/index.html">Servicios</a></li>
+          <li><a href="../cocinas-valladolid/index.html">Cocinas</a></li>
+          <li><a href="../firmas-mediterranean-fusion/index.html">Firmas</a></li>
+          <li><a href="../contacto/index.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <details class="menu-movil">
+        <summary aria-label="Menú principal"><span class="cuadrados" aria-hidden="true"><i></i><i></i><i></i><i></i></span></summary>
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li><a href="../proyectos/index.html">Proyectos</a></li>
+            <li><a href="../nosotros/index.html">Quiénes somos</a></li>
+            <li><a href="../que-hacemos/index.html">Servicios</a></li>
+            <li><a href="../cocinas-valladolid/index.html">Cocinas</a></li>
+            <li><a href="../firmas-mediterranean-fusion/index.html">Firmas</a></li>
+            <li><a href="../contacto/index.html">Contacto</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <h1 class="solo-lectura">Arquitectura, Ingeniería y Diseño en Valladolid</h1>
+    <section class="portada" aria-label="De la línea al color" data-fase="diseno">
+      <div class="escena" id="escena">
+        <picture class="vista" data-vista="diseno">
+          <source media="(max-width: 680px)" srcset="media/foto-movil.webp">
+          <source type="image/avif" srcset="media/foto-escritorio.avif 1920w, media/foto-grande.avif 2880w" sizes="100vw">
+          <img class="foto-inicial" src="media/foto-escritorio.webp" width="1920" height="1080" fetchpriority="high"
+            alt="Sala de catas terminada, con una mesa larga de madera, sillas negras y botellero a medida.">
+        </picture>
+        <div class="vista" data-vista="arquitectura" role="img" aria-label="Dibujo de la sala de catas en perspectiva." hidden></div>
+        <div class="vista" data-vista="ingenieria" role="img" aria-label="Maqueta de la sala con la mesa, la estantería y las placas radiantes montadas." hidden></div>
+        <video muted playsinline preload="none" aria-hidden="true" hidden></video>
+        <div class="rotulos" hidden>
+          <div class="rotulo" data-pieza="estanteria" hidden><span>Estantería fabricada a medida.</span></div>
+          <div class="rotulo" data-pieza="bastidor" hidden><span>Mesa de nueve metros. Estructura de acero.</span></div>
+          <div class="rotulo" data-pieza="placas" hidden><span>Placas radiantes suspendidas. Calientan a quien cata, no la sala.</span></div>
+        </div>
+      </div>
+      <div class="franja">
+        <div class="marco disciplinas" role="group" aria-label="Vistas de la sala">
+          <div class="disciplina" data-disciplina="arquitectura">
+            <span class="nombre-fijo">Arquitectura</span>
+            <button type="button" aria-controls="escena" aria-describedby="frase-arquitectura" aria-pressed="false" hidden>Arquitectura</button>
+            <p id="frase-arquitectura">La forma, la medida y el recorrido.</p>
+          </div>
+          <div class="disciplina" data-disciplina="ingenieria">
+            <span class="nombre-fijo">Ingeniería</span>
+            <button type="button" aria-controls="escena" aria-describedby="frase-ingenieria" aria-pressed="false" hidden>Ingeniería</button>
+            <p id="frase-ingenieria">La estructura, el calor y la fabricación.</p>
+          </div>
+          <div class="disciplina" data-disciplina="diseno">
+            <span class="nombre-fijo">Diseño</span>
+            <button type="button" aria-controls="escena" aria-describedby="frase-diseno" aria-pressed="true" hidden>Diseño</button>
+            <p id="frase-diseno">La luz, la materia y el detalle.</p>
+          </div>
+        </div>
+        <p class="solo-lectura" role="status" id="estado-portada"></p>
+      </div>
+    </section>
+
+    <section class="marco reticula promesa" aria-labelledby="promesa">
+      <h2 id="promesa">Nos encargamos<br class="salto-amplio"> de que ocurra.</h2>
+      <div class="texto">
+        <p>Proyectamos, calculamos y construimos viviendas y espacios de negocio. Puedes encargarnos el proyecto completo o solo la parte que necesitas.</p>
+        <a class="enlace" href="../contacto/index.html">Cuéntanos qué tienes en mente</a>
+      </div>
+    </section>
+
+    <section class="ingenieria" id="del-plano-a-la-obra" aria-labelledby="mesa">
+      <div class="marco reticula mesa-reticula">
+        <div class="mesa-texto texto">
+          <h2 id="mesa">Todos a la misma mesa</h2>
+          <p>En una cata quieres que todos compartan la misma mesa y poder servir el vino sin pedir a nadie que se levante.</p>
+          <p>Aquí la mesa mide nueve metros. Para saber si cabía, había que dibujar también las sillas retiradas y comprobar el paso junto a los botelleros. Los apoyos de acero quedan hacia dentro para que puedas sentarte con comodidad.</p>
+          <p>Las placas del techo calientan a quien cata sin subir la temperatura de toda la sala.</p>
+          <a class="enlace" href="../interiorismo/index.html">Diseñar mi local</a>
+        </div>
+        <figure class="mesa-foto">
+          <picture><source media="(max-width: 680px)" srcset="media/sala-detalle-m.webp"><img src="media/sala-detalle.webp" srcset="media/sala-detalle.webp 1280w, media/sala-detalle-xl.webp 2400w" sizes="44vw" width="1280" height="1255" alt="La mesa larga de madera y las filas de sillas bajo los paneles radiantes suspendidos." loading="lazy" decoding="async"></picture>
+        </figure>
+        <figure class="detalle bastidor">
+          <img src="media/bastidor.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Bastidor de acero, con sus apoyos retranqueados y la encimera separada en la maqueta.">
+          <figcaption>Bastidor de la mesa · Maqueta</figcaption>
+        </figure>
+        <figure class="detalle placas">
+          <img src="media/placas.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Maqueta de las placas radiantes suspendidas sobre la mesa.">
+          <figcaption>Placas radiantes · Maqueta</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="arquitectura" aria-labelledby="salon">
+      <div class="marco reticula">
+        <h2 id="salon">Un salón sin cortinas</h2>
+        <div class="texto">
+          <p>Si quieres luz y también intimidad, importa tanto el tamaño de las ventanas como lo que hay al otro lado.</p>
+          <p>En esta casa, el muro de hormigón da a la calle. Los ventanales, de suelo a techo, se abren a los patios. Puedes ver el cielo desde el sofá sin quedar a la vista de quien pasa.</p>
+          <a class="enlace" href="../arquitectura/index.html">Construir una casa</a>
+        </div>
+      </div>
+      <figure class="patio">
+        <picture><source media="(max-width: 680px)" srcset="media/patio-m.webp"><img src="media/patio.webp" srcset="media/patio.webp 1280w, media/patio-xl.webp 2880w" sizes="100vw" width="1280" height="681" alt="Un ventanal de suelo a techo recorta el patio verde y el muro de hormigón al fondo del salón." loading="lazy" decoding="async"></picture>
+      </figure>
+    </section>
+
+    <section class="marco reticula cocina" aria-labelledby="cocina">
+      <h2 id="cocina">¿Y si a veces quieres cerrar la cocina?</h2>
+      <div class="texto">
+        <p>Puede que te encante cocinar con amigos y que, al sentarte a cenar, prefieras dejar los platos por recoger al otro lado de una puerta.</p>
+        <p>Con una isla, la cocina forma parte del salón. Con una carpintería acristalada puedes separar las dos estancias sin renunciar a la luz. La diferencia está en cómo te gusta estar en casa.</p>
+        <a class="enlace" href="../reformas/index.html#cigu">Comparar las dos soluciones</a>
+      </div>
+      <figure class="cocina-abierta">
+        <picture><source media="(max-width: 680px)" srcset="media/cocina-abierta-m.webp"><img src="media/cocina-abierta.webp" srcset="media/cocina-abierta.webp 1280w, media/cocina-abierta-xl.webp 2400w" sizes="51vw" width="1280" height="960" alt="Isla negra abierta a la zona de estar, con frentes de madera y lámparas colgantes." loading="lazy" decoding="async"></picture>
+        <figcaption>Una isla abierta al salón</figcaption>
+      </figure>
+      <figure class="cocina-cerrada">
+        <picture><source media="(max-width: 680px)" srcset="media/cocina-cerrada-m.webp"><img src="media/cocina-cerrada.webp" srcset="media/cocina-cerrada.webp 1026w" sizes="30vw" width="1026" height="1026" alt="Carpintería de madera acristalada que permite separar la cocina del salón." loading="lazy" decoding="async"></picture>
+        <figcaption>Una carpintería para separar las estancias</figcaption>
+      </figure>
+    </section>
+
+    <section class="obras" aria-labelledby="obras">
+      <div class="marco">
+        <div class="obras-cabecera">
+          <h2 id="obras">Más obras</h2>
+          <a class="enlace" href="../proyectos/index.html">Ver proyectos</a>
+        </div>
+        <div class="reticula obras-fotos">
+          <figure><picture><source media="(max-width: 680px)" srcset="media/salon-reforma-m.webp"><img src="media/salon-reforma.webp" srcset="media/salon-reforma.webp 1280w, media/salon-reforma-xl.webp 2400w" sizes="51vw" width="1280" height="853" alt="Comedor de un apartamento reformado, con luminarias suspendidas y el salón al fondo." loading="lazy" decoding="async"></picture><figcaption>Vivienda, reforma integral</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/cafeteria-m.webp"><img src="media/cafeteria.webp" srcset="media/cafeteria.webp 1280w, media/cafeteria-xl.webp 2400w" sizes="30vw" width="1280" height="1422" alt="Mesas y sillas junto a un banco corrido, sobre el suelo rojizo de la cafetería." loading="lazy" decoding="async"></picture><figcaption>Cafetería, interiorismo</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/vivienda-m.webp"><img src="media/vivienda.webp" srcset="media/vivienda.webp 1280w, media/vivienda-xl.webp 2400w" sizes="36vw" width="1280" height="1185" alt="Salón con una estantería a medida entre el sofá y el balcón." loading="lazy" decoding="async"></picture><figcaption>Vivienda, mobiliario a medida</figcaption></figure>
+          <figure><picture><source media="(max-width: 680px)" srcset="media/gimnasio-m.webp"><img src="media/gimnasio.webp" srcset="media/gimnasio.webp 1280w, media/gimnasio-xl.webp 2400w" sizes="36vw" width="1280" height="826" alt="Zona de estar del gimnasio junto a una ventana interior desde la que se ve el cuadrilátero." loading="lazy" decoding="async"></picture><figcaption>Gimnasio, rehabilitación interior</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="marco empezar" aria-labelledby="empezar">
+      <h2 class="solo-lectura" id="empezar">Empezar un proyecto</h2>
+      <div class="reticula entradas">
+        <div class="entrada">
+          <h3>¿Cómo te gustaría<br> vivir?</h3>
+          <p>Qué cambiarías en casa y qué te gustaría conservar. Desde la distribución hasta los materiales.</p>
+          <a class="enlace" href="../reformas/index.html">Empezar por mi vivienda</a>
+        </div>
+        <div class="entrada">
+          <h3>¿Cómo tiene que<br> funcionar tu negocio?</h3>
+          <p>Cómo se usa el local cada día y qué tiene que resolver el espacio. Desde los recorridos hasta las instalaciones.</p>
+          <a class="enlace" href="../interiorismo/index.html">Empezar por mi negocio</a>
+        </div>
+      </div>
+      <div class="reticula primera-visita">
+        <h3>La primera conversación</h3>
+        <div class="texto">
+          <p>Trae un plano o unas fotos y cuéntanos qué te gustaría cambiar y cuánto quieres invertir. Podemos comparar distribuciones, estimar su efecto en el presupuesto y coordinar los oficios y la obra si nos lo encargas.</p>
+          <a class="enlace" href="../reformas-como-empezar/index.html">Preparar la primera visita</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacto" aria-labelledby="contacto">
+      <div class="marco reticula">
+        <h2 id="contacto">¿Lo vemos juntos?</h2>
+        <div class="contacto-enlaces">
+          <a class="enlace" href="../contacto/index.html">Cuéntanos tu proyecto</a>
+          <a class="telefono" href="tel:+34654151150">654 151 150</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="marco reticula pie">
+      <div class="direccion"><p>Mediterranean Fusion<br>Plaza Martí y Monsó, 1 · Valladolid</p><a href="mailto:info@mf3.es">info@mf3.es</a></div>
+      <nav aria-label="Áreas del estudio"><a href="../arquitectura/index.html">Arquitectura</a><a href="../ingenieria/index.html">Ingeniería</a><a href="../interiorismo/index.html">Diseño</a><a href="../proyectos/index.html">Ver proyectos</a></nav>
+      <nav aria-label="Redes sociales"><a href="https://www.facebook.com/mediterraneanfusion/">Facebook</a><a href="https://www.instagram.com/mediterraneanfusionestudio/">Instagram</a><a href="https://www.pinterest.es/mediterraneanfu/">Pinterest</a></nav>
+      <nav aria-label="Información legal"><a href="../aviso-legal/index.html">Aviso Legal</a><a href="../politica-de-privacidad/index.html">Política de Privacidad</a><a href="../politica-de-cookies/index.html">Política de Cookies</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
