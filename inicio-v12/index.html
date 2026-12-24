@@ -619,6 +619,13 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
 @media (max-width: 760px) {
   .reticula.obras-v9 { grid-template-columns: minmax(0, 1fr); }
 }
+
+@media (min-width: 761px) {
+  .inicio-obra-patios .inicio-obra-foto {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
 </style>
 </head>
 <body>
