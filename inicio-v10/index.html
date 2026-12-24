@@ -485,7 +485,7 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
   align-items: center;
   gap: .35em;
   white-space: nowrap;
-  font: 350 clamp(10px, 2.85vw, 32px)/1.4 var(--titulo);
+  font: 350 clamp(9px, 2.48vw, 32px)/1.4 var(--titulo);
   margin-bottom: clamp(22px, 3vw, 38px);
 }
 .inicio-trabajo .texto { max-width: 60ch; }
@@ -495,6 +495,13 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
 .inicio-contacto .texto { grid-column: 8 / -1; }
 .portada .disciplinas { display: flex; justify-content: space-between; gap: .25em; }
 .separador-disciplina { font-size: clamp(16px, 4vw, 36px); }
+.obras-v9 img[data-recorte] { object-fit: cover; }
+.obras-v9 img[data-recorte="malafacha"] { object-view-box: inset(0 10% 47% 3%); }
+.obras-v9 img[data-recorte="pisuerga"] { object-view-box: inset(58% 10% 7% 26%); }
+.obras-v9 img[data-recorte="terracotta"] { object-view-box: inset(39% 0 0 0); }
+.obras-v9 img[data-recorte="paparazzo"] { object-view-box: inset(4% 12% 41% 48%); }
+.obras-v9 img[data-recorte="muro"] { object-view-box: inset(0 37% 0 0); }
+.obras-v9 img[data-recorte="cid"] { object-view-box: inset(0 0 7% 0); }
 
 @media (max-width: 760px) {
   .inicio-presentacion, .inicio-contacto { display: block; }
@@ -503,8 +510,6 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
   .inicio-disciplinas .reticula, .inicio-servicios { row-gap: 24px; }
   .inicio-obra-patios .inicio-obra-foto, .inicio-obra-patios .inicio-obra-texto { grid-column: 1 / -1; }
   .inicio-obra-cupula .inicio-obra-foto, .inicio-obra-cupula .inicio-obra-texto { grid-column: 1 / 12; }
-  .inicio-obra-patios { width: min(1760px, calc(100% - var(--margen))); margin-right: 0; }
-  .inicio-obra-patios .inicio-obra-texto { padding-inline-end: var(--margen); }
 }
 </style>
 </head>
@@ -643,22 +648,22 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
 <div class="reticula obras-v9">
     <figure class="apaisada">
         <a href="../proyectos/restaurante-malafacha/" aria-label="Malafacha">
-        <img src="files/img/base/0000000001.jpg" width="840" height="472" alt="" loading="lazy" decoding="async">
+        <img src="files/img/base/0000000001.jpg" data-recorte="malafacha" width="840" height="472" alt="" loading="lazy" decoding="async">
         Malafacha        </a>
     </figure>
     <figure class="apaisada">
         <a href="../proyectos/vivienda-pisuerga/" aria-label="Vivienda Pisuerga">
-        <img src="files/img/base/0000000002.jpg" width="840" height="472" alt="" loading="lazy" decoding="async">
+        <img src="files/img/base/0000000002.jpg" data-recorte="pisuerga" width="840" height="472" alt="" loading="lazy" decoding="async">
         Vivienda Pisuerga        </a>
     </figure>
     <figure class="apaisada">
         <a href="../proyectos/cafeteria-terracotta/" aria-label="Terracotta">
-        <img src="files/img/base/0000000003.jpg" width="1000" height="562" alt="" loading="lazy" decoding="async">
+        <img src="files/img/base/0000000003.jpg" data-recorte="terracotta" width="1000" height="562" alt="" loading="lazy" decoding="async">
         Terracotta        </a>
     </figure>
     <figure class="vertical">
         <a href="../proyectos/zapateria-paparazzo/" aria-label="Paparazzo">
-        <img src="files/img/base/0000000004.jpg" width="483" height="604" alt="" loading="lazy" decoding="async">
+        <img src="files/img/base/0000000004.jpg" data-recorte="paparazzo" width="483" height="604" alt="" loading="lazy" decoding="async">
         Paparazzo        </a>
     </figure>
     <figure class="vertical">
@@ -668,12 +673,12 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
     </figure>
     <figure class="vertical">
         <a href="../proyectos/vivienda-muro/" aria-label="Vivienda Muro">
-        <img src="files/img/base/0000000006.jpg" width="700" height="875" alt="" loading="lazy" decoding="async">
+        <img src="files/img/base/0000000006.jpg" data-recorte="muro" width="700" height="875" alt="" loading="lazy" decoding="async">
         Vivienda Muro        </a>
     </figure>
     <figure class="vertical">
         <a href="../proyectos/apartamento-cid/" aria-label="Apartamento Cid">
-        <img src="files/img/base/0000000007.jpg" width="612" height="765" alt="" loading="lazy" decoding="async">
+        <img src="files/img/base/0000000007.jpg" data-recorte="cid" width="612" height="765" alt="" loading="lazy" decoding="async">
         Apartamento Cid        </a>
     </figure>
 </div>
