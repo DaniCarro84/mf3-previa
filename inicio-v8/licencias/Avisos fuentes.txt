@@ -1,4 +1,4 @@
-﻿Roboto Slab: Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab).
+Roboto Slab: Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab).
 Open Sans: Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans).
 
 Las dos fuentes WOFF2 proceden de la revisión 902f33ed del catálogo de Mediterranean Fusion. Para la vista

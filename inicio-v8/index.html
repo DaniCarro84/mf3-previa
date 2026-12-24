@@ -7,9 +7,10 @@
   <meta name="description" content="Estudio de arquitectura, ingeniería y diseño en Valladolid. Proyectamos, calculamos y construimos viviendas y espacios de negocio.">
   <title>Mediterranean Fusion · Arquitectura, Ingeniería y Diseño en Valladolid</title>
   <link rel="preload" as="image" type="image/avif" media="(max-width: 680px)" href="media/foto-movil.avif" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="media/open-sans.woff2" crossorigin>
   <link rel="icon" href="media/arbol.webp" type="image/webp">
   <style>
-﻿@font-face {
+@font-face {
   font-family: "Open Sans";
   src: url("media/open-sans.woff2") format("woff2");
   font-weight: 400 650;
@@ -141,19 +142,18 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
 .disciplina p { margin-top: 9px; font-size: clamp(13px, 1.16vw, 18px); line-height: 1.38; }
 
 .promesa { padding-block: var(--aire); align-items: center; }
-.promesa h2, .arquitectura h2 { grid-column: 1 / 8; }
-.promesa .texto, .arquitectura .texto { grid-column: 8 / -1; }
+.promesa h2, .arquitectura h2, .mesa-reticula h2 { grid-column: 1 / 8; }
+.promesa .texto, .arquitectura .texto, .mesa-reticula .texto { grid-column: 8 / -1; }
 .promesa h2 { font-size: clamp(44px, 6.15vw, 116px); }
 .ingenieria { background: var(--papel); padding-block: var(--aire); }
 .mesa-reticula { align-items: start; row-gap: clamp(20px, 4vw, 70px); }
-.mesa-texto { grid-column: 2 / 10; }
-.mesa-texto h2 { margin-bottom: 32px; }
-.mesa-texto h2 span { white-space: nowrap; }
-.mesa-foto { grid-column: 2 / 12; }
+.mesa-reticula h2 span { white-space: nowrap; }
+.mesa-foto { grid-column: 1 / -1; }
 .mesa-foto img { aspect-ratio: 3 / 2; object-fit: cover; }
 .detalle img { aspect-ratio: 1200 / 690; object-fit: contain; }
-.bastidor { grid-column: 2 / 7; }
-.placas { grid-column: 7 / 12; }
+.bastidor { grid-column: 1 / 7; }
+.placas { grid-column: 7 / -1; }
+.detalle figcaption span { white-space: nowrap; }
 .arquitectura > .marco { padding-block: var(--aire) clamp(36px, 5.3vw, 88px); align-items: start; }
 .arquitectura h2 { max-width: 13ch; }
 .patio img { aspect-ratio: 1.88; object-fit: cover; object-position: center; }
@@ -173,6 +173,7 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
 .obras-fotos > :nth-child(n+5) { grid-column: 1 / -1; }
 .obras-fotos img { height: clamp(220px, 33vw, 600px); object-fit: cover; }
 .obras-fotos > :nth-child(n+5) img { height: auto; aspect-ratio: 2 / 1; }
+.obras-fotos .restaurante img { aspect-ratio: auto; }
 
 .empezar { padding-block: var(--aire); }
 .entradas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5.5vw, 100px); }
@@ -232,8 +233,9 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
   .rotulo[data-pieza="placas"] { --rotulo-y: 8%; }
   .reticula:not(.pie, .obras-fotos, .mesa-reticula) { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
   .mesa-reticula { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .mesa-texto, .mesa-foto { grid-column: 1 / -1; }
-  .mesa-texto h2 { margin-bottom: 19px; }
+  .mesa-reticula h2, .mesa-reticula .texto { grid-column: 1 / -1; }
+  .detalle figcaption span { display: block; }
+  .detalle figcaption b { display: none; }
   .bastidor, .placas { grid-column: auto; }
   .patio img { aspect-ratio: 4 / 3; }
   .cocina .texto { margin-bottom: 10px; }
@@ -340,23 +342,23 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
 
     <section class="ingenieria" id="del-plano-a-la-obra" aria-labelledby="mesa">
       <div class="marco reticula mesa-reticula">
-        <div class="mesa-texto texto">
-          <h2 id="mesa">Todos a la <span>misma mesa</span></h2>
+        <h2 id="mesa"><span>Todos a la</span> <span>misma mesa</span></h2>
+        <div class="texto">
           <p>En una cata quieres que todos compartan la misma mesa y poder servir el vino sin pedir a nadie que se levante.</p>
           <p>Aquí la mesa mide nueve metros. Para saber si cabía, había que dibujar también las sillas retiradas y comprobar el paso junto a los botelleros. Los apoyos de acero quedan hacia dentro para que puedas sentarte con comodidad.</p>
           <p>Las placas del techo calientan a quien cata sin subir la temperatura de toda la sala.</p>
           <a class="enlace" href="../interiorismo/index.html">Diseñar mi local</a>
         </div>
         <figure class="mesa-foto">
-          <picture><source media="(max-width: 680px)" srcset="media/sala-detalle-m.webp"><img src="media/sala-detalle.webp" srcset="media/sala-detalle.webp 1280w, media/sala-detalle-xl.webp 2400w" sizes="74vw" width="1280" height="853" alt="La mesa larga de madera y las filas de sillas bajo los paneles radiantes suspendidos." loading="lazy" decoding="async"></picture>
+          <picture><source media="(max-width: 680px)" srcset="media/sala-detalle-m.webp"><img src="media/sala-detalle.webp" srcset="media/sala-detalle.webp 1280w, media/sala-detalle-xl.webp 2400w" sizes="(min-width: 2000px) 1760px, 88vw" width="1280" height="853" alt="La mesa larga de madera y las filas de sillas bajo los paneles radiantes suspendidos." loading="lazy" decoding="async"></picture>
         </figure>
         <figure class="detalle bastidor">
           <img src="media/bastidor.webp" width="1200" height="690" loading="lazy" decoding="async" alt="Bastidor de acero, con sus apoyos retranqueados y la encimera separada en la maqueta.">
-          <figcaption>Bastidor de la mesa · Maqueta</figcaption>
+          <figcaption>Bastidor de la mesa <span><b aria-hidden="true">· </b>Maqueta</span></figcaption>
         </figure>
         <figure class="detalle placas">
           <img src="media/placas.webp" width="1200" height="690" loading="lazy" decoding="async" alt="Maqueta de las placas radiantes suspendidas sobre la mesa.">
-          <figcaption>Placas radiantes · Maqueta</figcaption>
+          <figcaption>Placas radiantes <span><b aria-hidden="true">· </b>Maqueta</span></figcaption>
         </figure>
       </div>
     </section>
@@ -383,7 +385,7 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
         <a class="enlace" href="../reformas/index.html#cigu">Comparar las dos soluciones</a>
       </div>
       <figure class="cocina-abierta">
-        <picture><source media="(max-width: 680px)" srcset="media/cocina-abierta-m.webp"><img src="media/cocina-abierta.webp" srcset="media/cocina-abierta.webp 1280w, media/cocina-abierta-xl.webp 2400w" sizes="88vw" width="1280" height="853" alt="Isla negra abierta a la zona de estar, con frentes de madera y lámparas colgantes." loading="lazy" decoding="async"></picture>
+        <picture><source media="(max-width: 680px)" srcset="media/cocina-abierta-m.webp"><img src="media/cocina-abierta.webp" srcset="media/cocina-abierta.webp 1280w, media/cocina-abierta-xl.webp 2400w" sizes="88vw" width="1280" height="853" alt="Isla negra frente a los armarios de madera, bajo cuatro lámparas colgantes." loading="lazy" decoding="async"></picture>
         <figcaption>Una isla abierta al salón</figcaption>
       </figure>
     </section>
@@ -400,7 +402,7 @@ figcaption { margin-top: 8px; color: #4a4946; font-size: 14px; line-height: 1.45
           <figure><picture><source media="(max-width: 680px)" srcset="media/cupula-m.webp"><img src="media/cupula.webp" srcset="media/cupula.webp 1280w, media/cupula-xl.webp 2400w" sizes="29vw" width="1280" height="1580" alt="La escalera se abre a una cúpula de estructura radial con lucernarios." loading="lazy" decoding="async"></picture><figcaption>Vivienda, recuperación de una cúpula</figcaption></figure>
           <figure><picture><source media="(max-width: 680px)" srcset="media/sala-entrenamiento-m.webp"><img src="media/sala-entrenamiento.webp" srcset="media/sala-entrenamiento.webp 1280w, media/sala-entrenamiento-xl.webp 2400w" sizes="58vw" width="1280" height="771" alt="Sacos alineados bajo la estructura vista de una sala de entrenamiento." loading="lazy" decoding="async"></picture><figcaption>Gimnasio, rehabilitación interior</figcaption></figure>
           <figure><picture><source media="(max-width: 680px)" srcset="media/fachada-hormigon-m.webp"><img src="media/fachada-hormigon.webp" srcset="media/fachada-hormigon.webp 1280w, media/fachada-hormigon-xl.webp 2400w" sizes="88vw" width="1280" height="640" alt="Huecos iluminados en una fachada de hormigón, al anochecer." loading="lazy" decoding="async"></picture><figcaption>Vivienda, obra nueva</figcaption></figure>
-          <figure><picture><source media="(max-width: 680px)" srcset="media/comedor-cristal-m.webp"><img src="media/comedor-cristal.webp" srcset="media/comedor-cristal.webp 1280w, media/comedor-cristal-xl.webp 2400w" sizes="88vw" width="1280" height="640" alt="El pavimento de la sala se extiende hasta el cerramiento acristalado." loading="lazy" decoding="async"></picture><figcaption>Restaurante, reforma interior</figcaption></figure>
+          <figure class="restaurante"><picture><source media="(max-width: 680px)" srcset="media/comedor-cristal-m.webp"><img src="media/comedor-cristal.webp" srcset="media/comedor-cristal.webp 1280w, media/comedor-cristal-xl.webp 2400w" sizes="(min-width: 2000px) 1760px, 88vw" width="1280" height="799" alt="Fila de banquetas de madera y metal blanco junto a la barra, sobre un pavimento de mosaico geométrico." loading="lazy" decoding="async"></picture><figcaption>Restaurante, reforma interior</figcaption></figure>
         </div>
       </div>
     </section>
